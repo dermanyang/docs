@@ -1,0 +1,62 @@
+---
+title: "Funding Rates"
+description: "How continuous funding keeps perp prices aligned with spot"
+---
+
+## Funding Rates
+
+Perpetual futures use a funding mechanism to keep their prices aligned with the underlying spot price. Funding rates incentivize traders to take positions that bring the perpetual price closer to the spot price.
+
+### How Funding Works
+
+- When the perpetual price is **above** the spot price, longs pay shorts
+- When the perpetual price is **below** the spot price, shorts pay longs
+
+This creates an arbitrage incentive that keeps perpetual prices tracking spot prices closely.
+
+### Funding Rate Period
+
+<Note>
+The funding rate displayed on Decibel is the **hourly rate**. This differs from other exchanges which typically display an 8-hour funding rate.
+</Note>
+
+To convert the hourly rate to other time periods:
+- **Daily rate**: Hourly rate × 24
+- **Annual rate**: Hourly rate × 24 × 365
+
+For example, if the displayed funding rate is 0.0011%:
+- Daily: 0.0011% × 24 = 0.0264%
+- Annual: 0.0011% × 24 × 365 = 9.636%
+
+### Continuous Funding
+
+Unlike traditional exchanges that settle funding at fixed intervals (typically every 8 hours), Decibel uses **continuous funding**. This means:
+
+1. Funding accrues continuously as you hold your position
+2. The funding rate changes dynamically based on the deviation between mark price and oracle price
+3. Your funding payment/receipt is calculated as an integral over your position size and the funding rate over time
+
+### Interest Rate Component
+
+The interest rate is a small constant (0.01% per 8 hours) that longs pay shorts when the premium between perpetual and spot prices is near zero. This reflects the cost of capital for holding the underlying asset.
+
+### Viewing Funding Rates
+
+You can view the current funding rate for any market in the asset selector interface. The funding rate is displayed alongside other market information to help you assess the cost or benefit of holding a position.
+
+### Calculating Funding Impact
+
+To estimate your funding costs or earnings:
+
+```
+Funding Payment = Position Notional × Funding Rate × Time
+```
+
+Where:
+- **Position Notional** = Position Size × Mark Price
+- **Funding Rate** = The displayed hourly rate
+- **Time** = Duration in hours
+
+<Tip>
+If you're long and the funding rate is positive, you pay funding. If you're short and the funding rate is positive, you receive funding. The opposite applies when funding is negative.
+</Tip>
